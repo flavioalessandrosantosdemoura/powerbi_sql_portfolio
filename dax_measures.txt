@@ -1,0 +1,25 @@
+
+-- DAX Measures to paste in Power BI (Modeling -> New measure)
+
+Total Revenue = SUMX('dw_fact_sales', 'dw_fact_sales'[quantity] * 'dw_fact_sales'[price])
+
+Revenue by Category (use in visuals with Category from dw_dim_products) = 
+CALCULATE([Total Revenue], USERELATIONSHIP('dw_fact_sales'[product_id], 'dw_dim_products'[product_id]))
+
+Daily Revenue = 
+SUMMARIZE(
+    'dw_fact_sales',
+    'dw_fact_sales'[sale_date],
+    "DailyRev", SUMX(CURRENTGROUP(), CURRENTGROUP()[quantity] * CURRENTGROUP()[price])
+)
+
+-- Cohort retention example
+Cohort Month = 'cohort_users'[signup_month]
+
+Activity Month = 'cohort_users'[activity_month]
+
+-- Fraud detection measures
+High Value Transaction Count = CALCULATE(COUNTROWS(fraud_transactions), FILTER(fraud_transactions, fraud_transactions[amount] > 3000))
+
+Average Transaction Amount = AVERAGE(fraud_transactions[amount])
+

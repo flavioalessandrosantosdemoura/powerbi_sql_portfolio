@@ -1,0 +1,7 @@
+
+let
+    Source = Csv.Document(File.Contents("cohort_users.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"user_id", Int64.Type}, {"signup_month", type text}, {"activity_month", type text}})
+in
+    ChangedTypes

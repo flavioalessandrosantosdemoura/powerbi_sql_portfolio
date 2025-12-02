@@ -1,0 +1,7 @@
+
+let
+    Source = Csv.Document(File.Contents("dw_fact_sales.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"sale_id", Int64.Type}, {"customer_id", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}, {"price", type number}, {"sale_date", type date}})
+in
+    ChangedTypes

@@ -1,0 +1,7 @@
+
+let
+    Source = Csv.Document(File.Contents("fraud_transactions.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"transaction_id", Int64.Type}, {"user_id", Int64.Type}, {"amount", type number}, {"location", type text}, {"timestamp", type datetime}})
+in
+    ChangedTypes

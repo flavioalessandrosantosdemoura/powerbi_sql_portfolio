@@ -1,0 +1,7 @@
+
+let
+    Source = Csv.Document(File.Contents("dw_dim_customers.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders,{{"customer_id", Int64.Type}, {"customer_name", type text}, {"segment", type text}})
+in
+    ChangedTypes
